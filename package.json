@@ -1,0 +1,9 @@
+{
+  "name": "navolne-snow-globe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/preview.mjs",
+    "draw": "node tools/draw.mjs"
+  }
+}

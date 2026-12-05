@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08275c">
+  <meta name="referrer" content="no-referrer">
+  <title>Тайный Санта · На Волне</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="./assets/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="night" id="app">
+    <div class="sky" aria-hidden="true"></div>
+    <div id="stage" class="stage" aria-hidden="true"></div>
+    <header>
+      <div class="identity">На Волне</div>
+      <div class="utilities">
+        <button id="sound" class="sound" type="button" aria-label="Выключить звук" aria-pressed="true" title="Выключить звук">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-text">Звук вкл.</span>
+        </button>
+      </div>
+    </header>
+    <section class="experience">
+      <div class="copy">
+        <h1>Тайный<br><span>Санта</span></h1>
+        <p id="hello" class="hello" hidden></p>
+        <p id="intro" class="intro">
+          <span class="intro-opening">Возьми снежный шар и раскачай метель.</span>
+          <span id="lead">Твой личный код откроет имя того,</span>
+          <span>кому ты даришь подарок.</span>
+        </p>
+        <form id="code-form" class="code-form" autocomplete="off">
+          <label for="code">Введите свой код</label>
+          <div class="code-row"><span class="key-icon" aria-hidden="true"></span><input id="code" name="pin" inputmode="numeric" type="text" maxlength="4" pattern="[0-9]{4}" placeholder="4 цифры" aria-describedby="code-note" required><button type="submit">Войти</button></div>
+          <p id="code-note" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="play" class="play">
+        <div id="grab" class="grab-slot" role="button" aria-label="Снежный шар. Зажми и тряси в любую сторону. С клавиатуры удерживай пробел и нажимай стрелки." aria-disabled="true" tabindex="0"></div>
+        <div id="loading" class="loading">Зажигаем огни…</div>
+        <div id="fallback" class="fallback" hidden><p>На этом устройстве 3D недоступно.</p><span id="fallback-name"></span></div>
+        <div class="controls">
+          <span class="key-help">Удерживай пробел и нажми стрелку</span>
+          <p id="gesture" aria-live="polite"></p>
+          <div class="progress" id="meter" role="progressbar" aria-label="Сила метели" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          <button id="hide" class="primary" type="button" hidden>Скрыть имя</button>
+          <button id="fallback-open" class="primary" type="button" hidden>Открыть имя</button>
+        </div>
+      </div>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <p id="reader" class="sr" aria-live="polite"></p>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

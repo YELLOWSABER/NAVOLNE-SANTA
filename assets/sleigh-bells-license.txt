@@ -1,0 +1,17 @@
+sleigh-bells.wav
+
+Source: Versilian Studios LLC, Versilian Community Sample Library (VCSL).
+Library and dedication: https://github.com/sgossner/VCSL
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Original recordings:
+https://github.com/sgossner/VCSL/tree/master/Idiophones/Struck%20Idiophones/Sleigh%20Bells
+Sleighbells_Hit_rr1_Mid.wav
+sleighbell2_hit_loud.wav
+sleighbell1_shake1.wav
+sleighbell2_shake1.wav
+
+This project trims, layers and normalizes parts of those recordings into
+three stereo one-shots. The CC0 dedication above applies to the source
+recordings. This notice identifies sleigh-bells.wav only.
