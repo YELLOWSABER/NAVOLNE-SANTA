@@ -1,4 +1,4 @@
-import {unlockCode,revealRecipient,closeSession} from './draw.js';
+import {unlockCode,revealRecipient,closeSession} from './draw.js?v=20261208';
 import {createSound} from './sound.js';
 import {makeGlobe} from './globe.js';
 

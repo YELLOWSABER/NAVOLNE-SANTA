@@ -2,7 +2,7 @@
 let ticket='';
 const publishedOrigin='https://yellowsaber.github.io';
 const apiRoot=location.origin===publishedOrigin
-  ? new URL('https://navolne-santa-api.cosmic-elk-6750.chatgpt.site/api/')
+  ? new URL('https://navolne-santa-draw.cuppedloon65.chatgpt.site/api/')
   : new URL('../api/',import.meta.url);
 async function post(action, data={}) {
   let response;
