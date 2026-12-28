@@ -3,13 +3,13 @@ import { makeScroll } from './scroll-scene.js?v=20261228b';
 const $ = selector => document.querySelector(selector);
 const dialog = $('#letter-dialog'), start = $('#letter-start'), form = $('#letter-form'), pin = $('#letter-pin');
 const codeView = $('#letter-code-view'), sceneView = $('#letter-scene'), canvas = $('#letter-canvas');
-const interact = $('#letter-interact'), controls = $('#letter-controls'), paper = $('#letter-paper');
+const interact = $('#letter-interact'), controls = $('#letter-controls'), reader = $('#letter-reader'), untie = $('#letter-untie');
 const hint = $('#letter-hint'), step = $('#letter-step'), action = $('#letter-action'), progress = $('.letter-progress span');
 const error = $('#letter-error'), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const endpoint = location.origin === 'https://yellowsaber.github.io'
   ? 'https://navolne-santa-api.cosmic-elk-6750.chatgpt.site/api/letter'
   : new URL('../api/letter', import.meta.url).href;
-let phase = 'closed', award = null, model = null, clicks = 0, drag = null, generation = 0, busy = false;
+let phase = 'closed', award = null, model = null, clicks = 0, drag = null, generation = 0, busy = false, previousScroll = 0;
 const timers = new Set();
 const delay = (fn, ms) => {const timer=setTimeout(()=>{timers.delete(timer);fn();},ms);timers.add(timer);};
 const setPhase = value => {phase=value;dialog.dataset.phase=value;};
@@ -17,12 +17,12 @@ const setProgress = value => {progress.style.transform=`scaleX(${value})`;};
 
 function close() {
   generation++;timers.forEach(clearTimeout);timers.clear();model?.dispose();model=null;award=null;drag=null;clicks=0;
-  canvas.replaceChildren();canvas.classList.remove('letter-fallback');paper.hidden=true;sceneView.hidden=true;codeView.hidden=false;controls.hidden=true;interact.disabled=true;keyboardPull=0;
+  canvas.replaceChildren();canvas.classList.remove('letter-fallback');reader.hidden=true;untie.hidden=true;sceneView.hidden=true;codeView.hidden=false;controls.hidden=true;interact.disabled=true;keyboardPull=0;
   for(const id of ['award-greeting','award-body','award-signature'])$('#'+id).textContent='';
   error.textContent='';pin.value='';setPhase('closed');busy=false;form.querySelector('button').disabled=false;
-  if(dialog.open)dialog.close();document.body.style.overflow='';start.focus({preventScroll:true});
+  if(dialog.open)dialog.close();document.body.classList.remove('letter-open');document.body.style.top='';window.scrollTo(0,previousScroll);start.focus({preventScroll:true});
 }
-start.addEventListener('click',()=>{if(dialog.open)return;setPhase('code');document.body.style.overflow='hidden';dialog.showModal();pin.focus();});
+start.addEventListener('click',()=>{if(dialog.open)return;previousScroll=window.scrollY;document.body.style.top=`-${previousScroll}px`;document.body.classList.add('letter-open');setPhase('code');dialog.showModal();pin.focus();});
 $('.letter-close').addEventListener('click',close);
 dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
 dialog.addEventListener('close',()=>{if(phase!=='closed')close();});
@@ -60,19 +60,21 @@ function crack() {
   if(phase!=='seal')return;clicks++;model?.crack(clicks);setProgress(clicks/6);
   if(clicks<6){action.textContent=clicks>=4?'Печать почти раскололась…':'Продолжай нажимать — появляются трещинки';return;}
   setPhase('breaking');interact.disabled=true;hint.textContent='Печать раскрылась!';action.textContent='';
-  delay(()=>{setPhase('ribbon');step.textContent='2 / 2';hint.textContent='Потяни за красную ленту';action.textContent='Зажми ленту и веди пальцем или мышью в сторону';setProgress(0);interact.disabled=false;interact.setAttribute('aria-label','Потяни за ленту. С клавиатуры нажимай стрелки.');interact.focus({preventScroll:true});},reduced?30:780);
+  delay(()=>{setPhase('ribbon');step.textContent='2 / 2';hint.textContent='Потяни за красную ленту';action.textContent='Потяни ленту влево или вправо';setProgress(0);untie.hidden=false;interact.disabled=false;interact.setAttribute('aria-label','Потяни за ленту в сторону. С клавиатуры нажимай стрелки.');interact.focus({preventScroll:true});},reduced?30:780);
 }
 function open() {
   if(phase!=='ribbon')return;
-  setPhase('opening');drag=null;interact.disabled=true;hint.textContent='Письмо раскрывается…';action.textContent='';setProgress(1);model?.open();
+  setPhase('opening');drag=null;interact.disabled=true;untie.hidden=true;hint.textContent='Письмо раскрывается…';action.textContent='';setProgress(1);model?.open();
   delay(()=>{
     if(!award)return;canvas.classList.remove('letter-fallback');if(!model)canvas.replaceChildren();
     $('#award-greeting').textContent=award.greeting;$('#award-body').textContent=award.body;$('#award-signature').textContent=award.signature;
-    setPhase('reading');paper.hidden=false;paper.scrollTop=0;paper.focus({preventScroll:true});
+    setPhase('reading');reader.hidden=false;reader.scrollTop=0;reader.focus({preventScroll:true});
     delay(()=>model?.reading(),reduced?10:430);
   },reduced?30:2700);
 }
 interact.addEventListener('click',()=>{if(phase==='seal')crack();});
+untie.addEventListener('click',open);
+interact.addEventListener('touchmove',e=>{if(phase==='ribbon'&&e.cancelable)e.preventDefault();},{passive:false});
 interact.addEventListener('pointerdown',e=>{
   if(phase!=='ribbon'||!e.isPrimary||e.button!==0)return;
   e.preventDefault();interact.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};

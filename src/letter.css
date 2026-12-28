@@ -20,3 +20,12 @@
 @media(max-width:820px){.letter-start{grid-column:1/-1;margin-top:5px;max-width:325px;min-height:60px;padding:9px 12px}.letter-start-icon{width:35px;height:35px}.letter-instructions{top:max(43px,calc(env(safe-area-inset-top) + 20px))}.letter-instructions p{font-size:.76rem}.letter-paper{margin-top:max(58px,env(safe-area-inset-top));max-height:calc(100% - 75px)}.paper-frame{margin:9px;padding:19px 16px}.award-signature{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.letter-star,.letter-paper{animation:none}}
 .letter-canvas.letter-fallback{display:grid;place-items:center;font-size:clamp(7rem,32vw,15rem);color:#ffe8b7;text-shadow:0 12px 40px #010f32;pointer-events:none}
+/* The parchment and its content share one scrolling surface. */
+body.letter-open{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.letter-dialog{overscroll-behavior:none}
+.letter-reader{position:absolute;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:max(64px,calc(env(safe-area-inset-top) + 48px)) 17px max(35px,calc(env(safe-area-inset-bottom) + 20px));scrollbar-color:#b9956c transparent}
+.letter-paper{width:min(652px,100%);max-height:none;overflow:visible;margin:0 auto}
+.letter-controls{pointer-events:none}
+.letter-untie{pointer-events:auto;display:inline-flex;justify-content:center;align-items:center;margin-top:14px;min-height:44px;padding:0 22px;border:1px solid #ffd99c;border-radius:100px;background:#fff0d0;color:#6b2630;font-weight:600;box-shadow:0 4px 20px #02183c55}
+.letter-untie:hover{background:#fff8e9}
+@media(max-width:820px){.letter-reader{padding-top:max(58px,calc(env(safe-area-inset-top) + 48px));padding-bottom:max(24px,env(safe-area-inset-bottom))}.letter-paper{margin:0 auto;max-height:none}}

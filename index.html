@@ -9,7 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./src/letter.css?v=20261228b">
+  <link rel="stylesheet" href="./src/letter.css?v=20261228c">
 </head>
 <body>
   <main class="night" id="app">
@@ -72,13 +72,15 @@
       <div id="letter-canvas" class="letter-canvas" aria-hidden="true"></div>
       <div class="letter-instructions"><p id="letter-step" aria-live="polite"></p><h2 id="letter-hint">Твоё письмо уже в пути…</h2></div>
       <button id="letter-interact" class="letter-interact" type="button" aria-label="Нажми, чтобы расколоть печать"></button>
-      <div id="letter-controls" class="letter-controls" hidden><div class="letter-progress"><span></span></div><p id="letter-action">Нажимай, чтобы расколоть печать</p></div>
-      <article id="letter-paper" class="letter-paper" hidden tabindex="0" aria-label="Твоя грамота">
+      <div id="letter-controls" class="letter-controls" hidden><div class="letter-progress"><span></span></div><p id="letter-action">Нажимай, чтобы расколоть печать</p><button id="letter-untie" class="letter-untie" type="button" hidden>Развязать ленту</button></div>
+      <div id="letter-reader" class="letter-reader" hidden tabindex="0" aria-label="Твоя грамота">
+      <article id="letter-paper" class="letter-paper">
         <div class="paper-frame"><div class="paper-flourish" aria-hidden="true"><span>✦</span> ❄ <span>✦</span></div><h2 id="award-greeting"></h2><p id="award-body" class="award-body"></p><p id="award-signature" class="award-signature"></p><img src="./assets/navolne.png" alt="На Волне" class="award-logo"><div class="paper-flourish bottom" aria-hidden="true">✧ ❄ ✧</div></div>
       </article>
+      </div>
     </div>
   </dialog>
   <script type="module" src="./src/app.js?v=20261228"></script>
-  <script type="module" src="./src/letter.js?v=20261228b"></script>
+  <script type="module" src="./src/letter.js?v=20261228c"></script>
 </body>
 </html>
