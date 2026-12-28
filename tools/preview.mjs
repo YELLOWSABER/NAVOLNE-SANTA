@@ -1,6 +1,6 @@
 import http from 'node:http';
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { stat, readFile } from 'node:fs/promises';
 import { extname, join, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadPrivateEvent } from './draw.mjs';
@@ -9,7 +9,8 @@ import { createEntryApi } from './entry-api.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const port = Number(process.argv[2] || 4177);
 const mime = { '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.woff':'font/woff','.woff2':'font/woff2','.txt':'text/plain; charset=utf-8','.mp3':'audio/mpeg','.wav':'audio/wav','.ogg':'audio/ogg' };
-const api=createEntryApi(await loadPrivateEvent());
+const letterRows=await readFile(join(root,'.santa-local','letter-codes.json'),'utf8').then(JSON.parse).catch(()=>[]);
+const api=createEntryApi(await loadPrivateEvent(),new Map(letterRows.map(({code,award})=>[code,award])));
 const server = http.createServer(async (req, res) => {
   try {
     let path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);

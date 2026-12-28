@@ -133,6 +133,7 @@ function finishReveal(){
 }
 function frame(stamp){
   requestAnimationFrame(frame);if(document.hidden){lastFrame=0;return;}
+  if(document.querySelector('#letter-dialog')?.open){lastFrame=0;return;}
   const dt=lastFrame?Math.min((stamp-lastFrame)/1000,.07):.016;lastFrame=stamp;
   if(phase==='idle'&&keysHeld&&arrows.size){
     keyTime+=dt;const horizontal=Number(arrows.has('ArrowRight'))-Number(arrows.has('ArrowLeft')),vertical=Number(arrows.has('ArrowUp'))-Number(arrows.has('ArrowDown'));

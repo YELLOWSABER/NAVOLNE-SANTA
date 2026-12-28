@@ -9,6 +9,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" href="./assets/display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./src/letter.css?v=20261228">
 </head>
 <body>
   <main class="night" id="app">
@@ -36,6 +37,7 @@
           <div class="code-row"><span class="key-icon" aria-hidden="true"></span><input id="code" name="pin" inputmode="numeric" type="text" maxlength="4" pattern="[0-9]{4}" placeholder="4 цифры" aria-describedby="code-note" required><button type="submit">Войти</button></div>
           <p id="code-note" aria-live="polite"></p>
         </form>
+        <button id="letter-start" class="letter-start" type="button"><span class="letter-start-icon" aria-hidden="true">✉</span><span><strong>Получить письмо</strong><small>Тебя ждёт новогодняя грамота</small></span><span aria-hidden="true">✦</span></button>
       </div>
       <div id="play" class="play">
         <div id="grab" class="grab-slot" role="button" aria-label="Снежный шар. Зажми и тряси в любую сторону. С клавиатуры удерживай пробел и нажимай стрелки." aria-disabled="true" tabindex="0"></div>
@@ -53,6 +55,30 @@
     <div id="notice" class="notice" role="status" hidden></div>
     <p id="reader" class="sr" aria-live="polite"></p>
   </main>
-  <script type="module" src="./src/app.js?v=20261208"></script>
+  <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title">
+    <div class="letter-lights" aria-hidden="true"></div>
+    <button class="letter-close" type="button" aria-label="Закрыть письмо">×</button>
+    <div id="letter-code-view" class="letter-code-view">
+      <div class="letter-star" aria-hidden="true">✦</div>
+      <h2 id="letter-title">Письмо<br>из зимней сказки</h2>
+      <p>Введи тот же четырёхзначный код, который использовал для снежного шара.</p>
+      <form id="letter-form" autocomplete="off">
+        <label for="letter-pin">Твой личный код</label>
+        <div class="code-row"><span class="key-icon" aria-hidden="true"></span><input id="letter-pin" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4 цифры" required aria-describedby="letter-error"><button type="submit">Получить</button></div>
+        <p id="letter-error" role="status"></p>
+      </form>
+    </div>
+    <div id="letter-scene" class="letter-scene" hidden>
+      <div id="letter-canvas" class="letter-canvas" aria-hidden="true"></div>
+      <div class="letter-instructions"><p id="letter-step" aria-live="polite"></p><h2 id="letter-hint">Твоё письмо уже в пути…</h2></div>
+      <button id="letter-interact" class="letter-interact" type="button" aria-label="Нажми, чтобы расколоть печать"></button>
+      <div id="letter-controls" class="letter-controls" hidden><div class="letter-progress"><span></span></div><p id="letter-action">Нажимай, чтобы расколоть печать</p></div>
+      <article id="letter-paper" class="letter-paper" hidden tabindex="0" aria-label="Твоя грамота">
+        <div class="paper-frame"><span class="paper-flourish" aria-hidden="true">✦</span><p id="award-number" class="award-number"></p><h2 id="award-role"></h2><p id="award-greeting" class="award-greeting"></p><p id="award-body" class="award-body"></p><p id="award-signature" class="award-signature"></p><img src="./assets/navolne.png" alt="На Волне" class="award-logo"><span class="paper-flourish" aria-hidden="true">✦</span></div>
+      </article>
+    </div>
+  </dialog>
+  <script type="module" src="./src/app.js?v=20261228"></script>
+  <script type="module" src="./src/letter.js?v=20261228"></script>
 </body>
 </html>
