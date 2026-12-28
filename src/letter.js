@@ -1,4 +1,4 @@
-import { makeScroll } from './scroll-scene.js?v=20261228';
+import { makeScroll } from './scroll-scene.js?v=20261228b';
 
 const $ = selector => document.querySelector(selector);
 const dialog = $('#letter-dialog'), start = $('#letter-start'), form = $('#letter-form'), pin = $('#letter-pin');
@@ -18,7 +18,7 @@ const setProgress = value => {progress.style.transform=`scaleX(${value})`;};
 function close() {
   generation++;timers.forEach(clearTimeout);timers.clear();model?.dispose();model=null;award=null;drag=null;clicks=0;
   canvas.replaceChildren();canvas.classList.remove('letter-fallback');paper.hidden=true;sceneView.hidden=true;codeView.hidden=false;controls.hidden=true;interact.disabled=true;keyboardPull=0;
-  for(const id of ['award-number','award-role','award-greeting','award-body','award-signature'])$('#'+id).textContent='';
+  for(const id of ['award-greeting','award-body','award-signature'])$('#'+id).textContent='';
   error.textContent='';pin.value='';setPhase('closed');busy=false;form.querySelector('button').disabled=false;
   if(dialog.open)dialog.close();document.body.style.overflow='';start.focus({preventScroll:true});
 }
@@ -46,7 +46,7 @@ form.addEventListener('submit',async e=>{
     if(current!==generation)return;
     award=data;pin.value='';codeView.hidden=true;sceneView.hidden=false;setPhase('flying');
     step.textContent='ЗИМНЯЯ ПОЧТА';hint.textContent='Твоё письмо уже в пути…';interact.disabled=true;
-    try {const created=await makeScroll(canvas);if(current!==generation){created.dispose();return;}model=created;}
+    try {const created=await makeScroll(canvas,award);if(current!==generation){created.dispose();return;}model=created;}
     catch {if(current!==generation)return;canvas.classList.add('letter-fallback');canvas.textContent='✉';}
     delay(()=>{
       setPhase('seal');step.textContent='1 / 2';hint.textContent='Расколи восковую печать';action.textContent='Нажми несколько раз — печать начнёт трескаться';
@@ -66,10 +66,11 @@ function open() {
   if(phase!=='ribbon')return;
   setPhase('opening');drag=null;interact.disabled=true;hint.textContent='Письмо раскрывается…';action.textContent='';setProgress(1);model?.open();
   delay(()=>{
-    if(!award)return;model?.reading();canvas.classList.remove('letter-fallback');if(!model)canvas.replaceChildren();
-    $('#award-number').textContent=`Грамота № ${award.number}`;$('#award-role').textContent=award.role;$('#award-greeting').textContent=award.greeting;$('#award-body').textContent=award.body;$('#award-signature').textContent=award.signature;
+    if(!award)return;canvas.classList.remove('letter-fallback');if(!model)canvas.replaceChildren();
+    $('#award-greeting').textContent=award.greeting;$('#award-body').textContent=award.body;$('#award-signature').textContent=award.signature;
     setPhase('reading');paper.hidden=false;paper.scrollTop=0;paper.focus({preventScroll:true});
-  },reduced?30:1600);
+    delay(()=>model?.reading(),reduced?10:430);
+  },reduced?30:2700);
 }
 interact.addEventListener('click',()=>{if(phase==='seal')crack();});
 interact.addEventListener('pointerdown',e=>{
@@ -79,7 +80,7 @@ interact.addEventListener('pointerdown',e=>{
 interact.addEventListener('pointermove',e=>{
   if(phase!=='ribbon'||drag?.id!==e.pointerId)return;
   const distance=Math.hypot(e.clientX-drag.x,e.clientY-drag.y),target=Math.min(145,innerWidth*.32);
-  const value=Math.min(1,distance/target);model?.pull(value);setProgress(value);if(value>=1)open();
+  const value=Math.min(1,distance/target);model?.pull(value,e.clientX-drag.x,drag.y-e.clientY);setProgress(value);if(value>=1)open();
 });
 for(const name of ['pointerup','pointercancel','lostpointercapture'])interact.addEventListener(name,e=>{if(drag?.id===e.pointerId){drag=null;model?.pull(0);setProgress(0);}});
 let keyboardPull=0;
